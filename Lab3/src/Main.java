@@ -1,7 +1,14 @@
+import builder.Pizza;
+import builder.PizzaBuilder;
+import builder.PizzaDirector;
 import singleton.Settings;
 import factorymethod.ConsoleCreator;
 import factorymethod.FileCreator;
 import factorymethod.LoggerCreator;
+import abstractfactory.Application;
+import abstractfactory.GuiFactory;
+import abstractfactory.MacFactory;
+import abstractfactory.WindowsFactory;
 
 public class Main {
     public static void main(String[] args) {
@@ -18,5 +25,25 @@ public class Main {
 
         creator = new FileCreator("app.log");
         creator.logMessage("Ошибка соединения");
+
+        System.out.println("\n=== 3. Abstract Factory ===");
+        GuiFactory winFactory = new WindowsFactory();
+        Application winApp = new Application(winFactory);
+        winApp.paint();
+
+        GuiFactory macFactory = new MacFactory();
+        Application macApp = new Application(macFactory);
+        macApp.paint();
+
+        System.out.println("\n=== 4. Builder ===");
+        Pizza customPizza = new PizzaBuilder()
+                .setSize("Small")
+                .addCheese()
+                .addPepperoni()
+                .build();
+        System.out.println("Кастомная: " + customPizza);
+        PizzaDirector director = new PizzaDirector();
+        Pizza margherita = director.makeMargherita(new PizzaBuilder());
+        System.out.println("От директора: " + margherita);
     }
 }
